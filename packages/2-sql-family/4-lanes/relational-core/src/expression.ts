@@ -61,7 +61,7 @@ export type Expression<T extends ScopeField> = QueryOperationReturn & {
   buildAst(): AstExpression;
 };
 
-export type CodecIdsWithTrait<
+type CodecIdsWithTrait<
   CT extends Record<string, { readonly input: unknown }>,
   RequiredTraits extends readonly string[],
 > = {
@@ -71,6 +71,9 @@ export type CodecIdsWithTrait<
       : never
     : never;
 }[keyof CT & string];
+
+export type BooleanCodecId<CT extends Record<string, { readonly input: unknown }>> =
+  string extends keyof CT ? string : CodecIdsWithTrait<CT, ['boolean']>;
 
 type NullSuffix<N> = N extends true ? null : never;
 
