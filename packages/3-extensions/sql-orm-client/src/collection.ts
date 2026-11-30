@@ -461,7 +461,7 @@ export class CollectionBase<
     fn: (
       model: VariantAwareModelAccessor<TContract, ModelName, State['variantValue'], State['nsId']>,
       tools: ModelCallbackTools<TContract, ModelName, State['nsId']>,
-    ) => WhereCallbackResult<ExtractCodecTypes<TContract>>,
+    ) => WhereCallbackResult,
   ): Filtered<Self>;
   where<Self>(this: Self, input: WhereDirectInput): Filtered<Self>;
   where<Self>(
@@ -479,7 +479,7 @@ export class CollectionBase<
             State['nsId']
           >,
           tools: ModelCallbackTools<TContract, ModelName, State['nsId']>,
-        ) => WhereCallbackResult<ExtractCodecTypes<TContract>>)
+        ) => WhereCallbackResult)
       | ShorthandWhereFilter<TContract, State['nsId'], ModelName>,
   ): Filtered<this> {
     const tables = withScopeCopy(this.state.tables);
