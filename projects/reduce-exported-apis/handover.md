@@ -31,7 +31,7 @@ Key terms:
 
 ### First thing to do
 
-Follow prisma/orm#31276 to the merge. It was approved and enqueued at commit d077045cad; checks were running. The merge queue does not notify when it ejects a pull request, so check `mergeQueueEntry` yourself:
+Follow prisma/orm#31276 to the merge. It was approved and enqueued at d077045cad, then ejected: two integration tests failed in the queue (integration tests are skipped on pull requests and run only in the queue). The upgrade test read rc.25 from a git tag the queue's shallow checkout lacks, and the Mongo journey imported `singleLineDeclarations` from a path this branch narrowed. Both were fixed in 0bfcedf8e6 (a committed `fixtures/last-release-exports.json`, and a `snapshotDeclarations` helper in `test/utils/journey-workspace-helpers.ts`); the two test files and the integration package's typecheck and lint pass locally. Auto-merge was re-enabled after that push. Check whether it merged or was ejected again; run the integration test files a change touches locally before re-queueing, because PR CI does not run them. The merge queue does not notify when it ejects a pull request, so check `mergeQueueEntry` yourself:
 
 ```bash
 gh api graphql -f query='query{repository(owner:"prisma",name:"orm"){pullRequest(number:31276){state mergeQueueEntry{state} reviewThreads(first:100){nodes{isResolved}}}}}'
